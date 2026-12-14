@@ -12,7 +12,7 @@ Part of [[index]]. Status: **accepted (assumed), 2026-12-14, project wc-lite-2.*
 - **Words** are runs of non-whitespace characters, as `wc -w` counts them. An empty or whitespace-only file has none.
 - **Chars** are `text.length` of the file decoded as UTF-8 (UTF-16 code units). For ASCII this is `wc -m`; beyond the Basic Multilingual Plane (an emoji) it differs, and the brief puts that out of scope.
 - **Output** is the three numbers separated by single spaces on one line of stdout, `<lines> <words> <chars>`: no filename, no padding, no labels.
-- **Errors** are one line on stderr, nothing on stdout, exit code 1: `wc-lite: cannot read <path>` for any path that cannot be read (missing, a directory, no permission), `wc-lite: no file given` when there is no argument. No stack trace.
+- **Errors** are one line on stderr, nothing on stdout, exit code 1: `wc-lite: cannot read <path>` for any path that cannot be read (missing, a directory, no permission), `wc-lite: no file given` when there is no argument or it is empty (`""`, what `"$F"` passes when `F` is unset; harden dx, 2026-12-14). No stack trace.
 - **Arguments:** the first one is the file; any others are ignored (flags, stdin and globbing are out of scope, so there is nothing to parse).
 
 ## Why
@@ -20,7 +20,7 @@ Part of [[index]]. Status: **accepted (assumed), 2026-12-14, project wc-lite-2.*
 - Matching `wc` on the three counts is the least surprising reading of "wc-lite", and it gives the build an oracle that shares no code with the tool: the plan's Risk gate compares against `wc -l -w -m`.
 - Single spaces and no filename are the brief's literal `lines words chars`; `wc`'s padded columns and trailing filename are decoration the brief did not ask for.
 - stderr for the error keeps stdout clean for the one thing the tool prints. One message per cause, both truthful: a directory is not "missing", so the message says "cannot read".
-- No argument is the missing-file case in another form; without a branch, `Bun.argv[2]` is `undefined` and the read would throw a stack trace, which breaks "one plain error line".
+- No argument is the missing-file case in another form; without a branch, `Bun.argv[2]` is `undefined` and the read would throw a stack trace, which breaks "one plain error line". An empty argument names no file either; sent to the read it prints `wc-lite: cannot read ` with a blank path, a line that names nothing.
 
 ## Alternatives considered
 

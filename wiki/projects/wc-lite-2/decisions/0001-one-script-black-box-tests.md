@@ -11,7 +11,7 @@ Part of [[index]]. Status: **accepted (assumed), 2026-12-14, project wc-lite-2.*
 Approach A, the minimal viable. Two new files and one README line:
 
 - `tools/wc-lite.ts`: the whole tool, top level, no `export`, no `import` of its own code.
-- `tools/wc-lite.test.ts`: black-box tests. Each test writes a file under the OS temp dir, runs `process.execPath tools/wc-lite.ts <file>` with `Bun.spawn`, and asserts the exit code, stdout and stderr.
+- `tools/wc-lite.test.ts`: black-box tests. Each test writes a file under the OS temp dir, runs `process.execPath <import.meta.dir>/wc-lite.ts <file>` with `Bun.spawn` (stdout and stderr piped; the script path taken from the test file's folder so the suite does not depend on the working directory; harden, 2026-12-14), and asserts the exit code, stdout and stderr.
 - `Readme.md`: one line naming the tool and its two commands.
 
 ## Why

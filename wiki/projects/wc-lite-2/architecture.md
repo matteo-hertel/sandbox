@@ -8,7 +8,7 @@ tools/                                   (new, repo root)
         │                      │ cannot read / no argument
         │                      └──────────────────────────► stderr one line                    exit 1
         ▲
-        │ spawned as a child process: process.execPath tools/wc-lite.ts <tmp file>
+        │ spawned as a child process: process.execPath <import.meta.dir>/wc-lite.ts <tmp file>, stdout + stderr piped
   wc-lite.test.ts ── bun:test, temp files, asserts exit code + stdout + stderr
 Readme.md ── one line: what the tool is and the two commands
 ```
@@ -20,7 +20,7 @@ Readme.md ── one line: what the tool is and the two commands
 
 ## Data flow
 
-`Bun.argv[2]` names the file. The script reads it whole as UTF-8, derives the three numbers from the one string and prints them on one line. Any read failure, or no argument, prints one line on stderr and exits 1. Nothing is stored, sent, or kept between runs; the script holds no state, so running it twice on one file prints the same line twice. The rules for each number and each message are [[projects/wc-lite-2/decisions/0002-counting-rules-and-cli-contract]].
+`Bun.argv[2]` names the file. It is the tool's one trust boundary: it comes from the person running the tool, who can already read what it names, and it is always opened as a local path with `node:fs` `readFileSync`, not `Bun.file`, which sends an `s3://` argument to S3 signed with any `AWS_*` or `S3_*` credentials in the environment (Bun 1.4.4, checked 2026-12-14; phase 1's import check pins it). The script reads the file whole as UTF-8, derives the three numbers from the one string and prints them on one line. Any read failure, or no argument (or an empty one), prints one line on stderr and exits 1. Nothing is stored, sent, or kept between runs; the script holds no state, so running it twice on one file prints the same line twice. The rules for each number and each message are [[projects/wc-lite-2/decisions/0002-counting-rules-and-cli-contract]].
 
 ## The central bet
 
