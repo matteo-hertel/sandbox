@@ -38,6 +38,8 @@ _filled by forge-discovery_
 Ingested context the build rests on — business rationale, research, email,
 conversations. Living articles with Timelines; ingest with `forge-wiki`.
 
+- [[knowledge/INDEX]] · [[knowledge/factory-files-build-logs]] — the factory files build-log entries in its own chore ticket
+
 - [[knowledge/INDEX]] — topic directory for ingested context
 
 ## Reading order
