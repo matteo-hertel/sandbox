@@ -17,6 +17,13 @@ _filled by forge-discovery_
 - [[improvements]] — what I'd do with more time / deliberate scope cuts (running)
 - [[RULES]] — the full agent rules: wiki, ADRs, notes, capture, branches
 
+### Projects
+
+- wc-lite-2 — a tiny Bun word-count script, `tools/wc-lite.ts`
+  - [[projects/wc-lite-2/brief]] · [[projects/wc-lite-2/plan]] · [[projects/wc-lite-2/architecture]]
+  - [[projects/wc-lite-2/decisions/0001-one-script-black-box-tests]] — one script, tested from outside
+  - [[projects/wc-lite-2/decisions/0002-counting-rules-and-cli-contract]] — `wc -l -w -m` counting rules and the error lines
+
 ### Decisions (ADRs)
 
 - [[decisions/0001-greeting-language]] — owner picked Italian for SBX-10's `greeting.txt`
