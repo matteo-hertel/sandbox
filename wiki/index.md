@@ -27,11 +27,13 @@ _filled by forge-discovery_
 ### Decisions (ADRs)
 
 - [[decisions/0001-greeting-language]] — owner picked Italian for SBX-10's `greeting.txt`
+- [[decisions/0002-explicit-wc-lite-main-check]] — LOCAL-58: an explicit `.github/workflows/wc-lite.yml`, not a root package or a CLI change, to fix main-check running `wc-lite` with no filename
 
 ### Incident notes
 
 - [[notes/2026-11-10-tip-calc-gate-checks-in-one-test]] — tip-calc's gate checks covered one browser context, skipped exact values, and measured boxes and face counts instead of text and font files
 - [[notes/2026-11-10-tip-calc-preset-tests-survived-mutations]] — tip-calc preset tests passed with the validator guard removed, a Bill-dependent press, a wrapped row, a text compare and a toggle-off repeat tap; cases added for each
+- [[notes/2026-12-14-wc-lite-main-check-missing-argument]] — LOCAL-58: main-check fell back to a plan-gate command extracted from prose, which dropped `wc-lite`'s filename and held every merge
 
 ## Knowledge base
 
