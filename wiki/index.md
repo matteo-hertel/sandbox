@@ -19,7 +19,7 @@ _filled by forge-discovery_
 
 ### Decisions (ADRs)
 
-_None yet — the first ADR lands with [[plan]]._
+- [[decisions/0001-greeting-language]] — owner picked Italian for SBX-10's `greeting.txt`
 
 ### Incident notes
 
