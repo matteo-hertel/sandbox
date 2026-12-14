@@ -33,11 +33,15 @@ explicit workflow is the cheapest way to give it the one thing the fallback lack
 real filename — without touching the tool's contract (see the project's
 [[projects/wc-lite-2/decisions/0002-counting-rules-and-cli-contract]], which defines
 that contract) or the locked plan gate the bad command came from. It is a plain file:
-reversible, no install surface, no runtime behavior change. The command runs the tool
-once with a known-good exit check (`&&`), then independently re-derives the counts and
-compares them to real `wc`, so a missing filename, wrong counts, or a valid-looking
-output on a failing exit are all caught (the main-check reader also splits `&&` into
-separately-run steps, so each half must stand on its own — see the note).
+reversible, no install surface, no runtime behavior change. The command invokes the
+tool twice on purpose: once alone, to gate on its exit code, and once more inside
+`$(...)`, to re-derive the counts and compare them against real `wc`. Both halves run
+as fully separate steps, because the main-check reader splits a command on `&&` and runs
+each half in its own shell ([[notes/2026-12-14-wc-lite-main-check-missing-argument]]).
+Collapsing the two calls into one via a shell variable was tried and breaks under that
+split — the variable does not survive into the second shell, so the comparison always
+fails. The two calls together catch a missing filename, wrong counts, and a
+valid-looking output on a failing exit.
 
 ## Alternatives
 

@@ -36,15 +36,25 @@ one workflow, one single-line `run:` step. `namedCommand()` reads a repo's
 `.github/workflows/*.yml` **before** ever reaching the phase-gate fallback, so this
 repo's main-check now always runs an explicit, filename-complete command and the
 gate-text fallback is no longer consulted for it. Verified directly against the real
-selector:
+selector, asserting (not just printing) `selected.source`, `selected.command` and each
+split step's exit code:
 
 ```
-$ bun --eval '... checkCommand(...) ...'
+$ bun --eval 'import { strict as assert } from "node:assert"; import { readFileSync } from "node:fs"; import { checkCommand, checkSteps } from "/home/arnold/arnold/main-check.ts"; const workflow=readFileSync(".github/workflows/wc-lite.yml","utf8"); const run=workflow.match(/^\s*-?\s*run:\s*(.+)$/m)?.[1]?.trim(); assert.ok(run); assert.ok(run.includes("bun tools/wc-lite.ts Readme.md")); assert.ok(run.includes("test ")); const selected=checkCommand(process.cwd(),[],{command:"bun tools/wc-lite.ts",phase:1,tools:[]}); assert.equal(selected?.source,".github/workflows/wc-lite.yml"); assert.equal(selected?.command,run); for(const step of checkSteps(run)){const p=Bun.spawnSync(["sh","-c",step],{stdout:"inherit",stderr:"inherit"});assert.equal(p.exitCode,0);} console.log("PASS: explicit workflow overrides the invalid fallback; all selected steps pass");'
 3 16 95
 PASS: explicit workflow overrides the invalid fallback; all selected steps pass
 ```
 
-(`selected.source === ".github/workflows/wc-lite.yml"`, not the phase-1 gate.)
+Also checked that collapsing the run line's two tool invocations into one (via a shell
+variable) breaks under this exact split, since each `&&` half runs in its own shell and
+the variable would not survive to the second one:
+
+```
+$ out=$(bun tools/wc-lite.ts Readme.md); echo "step1 exit=$?"
+step1 exit=0
+$ sh -c 'test "$out" = "$(wc -l -w -m < Readme.md | xargs)"'; echo "step2 exit=$?"
+step2 exit=1
+```
 
 ## What this does not fix
 
