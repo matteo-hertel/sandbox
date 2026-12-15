@@ -9,8 +9,8 @@ current with `forge-wiki` MAINTAIN.
 
 | Topic | Articles | Index |
 |-------|----------|-------|
-| _none yet_ | 0 | — |
+| Factory process | 1 | [[knowledge/factory-files-build-logs]] |
 
 ## Quick lookup
 
-_Empty — topics and articles appear here as context is ingested._
+- Who writes build-log entries? The factory's chore ticket, not the build worker: [[knowledge/factory-files-build-logs]]
