@@ -20,7 +20,7 @@ _filled by forge-discovery_
 ### Projects
 
 - wc-lite-2 — a tiny Bun word-count script, `tools/wc-lite.ts`
-  - [[projects/wc-lite-2/brief]] · [[projects/wc-lite-2/plan]] · [[projects/wc-lite-2/architecture]]
+  - [[projects/wc-lite-2/brief]] · [[projects/wc-lite-2/plan]] · [[projects/wc-lite-2/architecture]] · [[projects/wc-lite-2/build-log]]
   - [[projects/wc-lite-2/decisions/0001-one-script-black-box-tests]] — one script, tested from outside
   - [[projects/wc-lite-2/decisions/0002-counting-rules-and-cli-contract]] — `wc -l -w -m` counting rules and the error lines
 
